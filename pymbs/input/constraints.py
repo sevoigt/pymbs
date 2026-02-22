@@ -48,7 +48,8 @@ class Loop(MbsInputElement):
         """
 
         assert( isinstance(joints, list) )
-        for j in joints: assert( isinstance(j, Joint) )
+        for j in joints:
+            assert( isinstance(j, Joint) )
         assert( isinstance(CSList, list) )
 
         # Convert Bodies into Frames

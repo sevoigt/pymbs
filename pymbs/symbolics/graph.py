@@ -193,7 +193,8 @@ class Graph(object):
         assert isinstance(name, str), "name must be a string"
         assert isinstance(shape, tuple), "shape must be tuple"
         assert isinstance(varKind, int), "varKind must be an integer"
-        if (comment is None): comment = name
+        if (comment is None):
+            comment = name
         assert isinstance(comment, str), "comment must be a string"
 
         if (PEDANTIC):
