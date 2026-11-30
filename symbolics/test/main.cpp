@@ -1,5 +1,5 @@
-#define _SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS
 #include <iostream>
+#include <functional>
 #include "Symbolics.h"
 #include <map>
 #include <set>
@@ -16,7 +16,7 @@ using namespace Symbolics;
 
 // The following class defines a hash function for strings 
 #ifndef __GNUC__
-class ConstBasichasher : public stdext::hash_compare <BasicPtr>
+class ConstBasichasher
 {
 
 public:
@@ -29,7 +29,7 @@ public:
    */
   size_t operator() ( BasicPtr const& s) const
   {
-      return s->getHash();
+      return std::hash<const Basic*>{}(s.get());
   }
 
 
@@ -41,7 +41,7 @@ public:
    */
   bool operator() ( BasicPtr const& s1,  BasicPtr const& s2) const
   {
-      return s1->getHash() < s2->getHash();
+      return s1 == s2;
   }
 };
 #endif
