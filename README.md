@@ -33,7 +33,7 @@ pip install pymbs-0.3.0-cp314-cp314-win_amd64.whl
 > [!NOTE]
 > **PyMbs is not yet available on PyPI.**
 > If there is no wheel for your Python version and platform available, you have
-> to install PyMbs from source. That involves compiling the> `pymbs.symbolics`
+> to install PyMbs from source. That involves compiling the `pymbs.symbolics`
 > extension, which is written in C++ and ships in the repository. See the
 > installation steps below.
 
