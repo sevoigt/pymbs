@@ -56,7 +56,7 @@ Python before.
 Dependencies
 ^^^^^^^^^^^^
 
-See requirements.txt in the project root folder for all dependencides. The most important are
+See the ``dependencies`` section in ``pyproject.toml`` for all dependencies. The most important are
 
 * numpy
 * scipy

@@ -23,7 +23,7 @@ The documentation for PyMbs can be found at <http://pymbs.readthedocs.org/>.
 
 ## Installation
 
-PyMbs is developed using Python 3.14. It will most likely work on other 3.x versions (>= 3.11) too as long as the dependencies (requirements.txt) are met.
+PyMbs is developed using Python 3.14. It will most likely work on other 3.x versions (>= 3.11) too. All dependencies are declared in `pyproject.toml` and are installed automatically by `pip`.
 It has been tested and works on Windows 10/11 including WSL, Fedora Linux and Apple Silicon. Prebuilt wheels are provided via GitHub releases. Download the wheel for your Python version and platform and install with pip, e.g.:
 
 ```sh

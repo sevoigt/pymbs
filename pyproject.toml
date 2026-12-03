@@ -24,6 +24,14 @@ dependencies = [
     "vtk",
 ]
 
+[project.optional-dependencies]
+# Extra for building the Sphinx documentation: pip install "pymbs[docs]"
+docs = [
+    "sphinx",
+    "sphinx_rtd_theme",
+    "mock",
+]
+
 [project.urls]
 homepage = "https://github.com/sevoigt/pymbs"
 repository = "https://github.com/sevoigt/pymbs"
@@ -50,7 +58,6 @@ include = [
     "symbolics/**/*",
     "README.md",
     "LICENSE",
-    "requirements.txt",
 ]
 exclude = [
     "pymbs/symbolics/*.pyd",

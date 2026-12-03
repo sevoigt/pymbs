@@ -32,4 +32,12 @@ sphinx:
 # See https://docs.readthedocs.io/en/stable/guides/reproducible-builds.html
 python:
   install:
-    - requirements: requirements.txt
+    # Install pymbs itself in editable mode (no C++ build needed: the docs
+    # mock the symbolics extension in doc/source/conf.py) plus the docs extra
+    # (sphinx, sphinx_rtd_theme, mock) declared in pyproject.toml.
+    - method: pip
+      path: .
+      extra_requirements:
+        - docs
+      pip_options:
+        - --no-build-isolation
