@@ -1,0 +1,60 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "cmake>=3.20", "ninja"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pymbs"
+version = "0.3.0"
+description = "A Python library for modelling multibody systems."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Carsten Knoll" },
+    { name = "Christian Schubert" },
+    { name = "Jens Frenkel" },
+    { name = "Sebastian Voigt" },
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "sympy",
+    "matplotlib",
+    "PySide6",
+    "vtk",
+]
+
+[project.urls]
+homepage = "https://github.com/sevoigt/pymbs"
+repository = "https://github.com/sevoigt/pymbs"
+documentation = "https://pymbs.readthedocs.io/"
+
+[tool.scikit-build]
+cmake.version = ">=4.0"
+editable.mode = "inplace"
+build-dir = "build"
+
+[tool.scikit-build.cmake.define]
+CMAKE_CXX_STANDARD = "11"
+
+[tool.scikit-build.wheel]
+packages = ["pymbs"]
+exclude = [
+    "pymbs/symbolics/symbolics.lib",
+    "pymbs/symbolics/__pycache__",
+]
+
+[tool.scikit-build.sdist]
+include = [
+    "pymbs/**/*",
+    "symbolics/**/*",
+    "README.md",
+    "LICENSE",
+    "requirements.txt",
+]
+exclude = [
+    "pymbs/symbolics/*.pyd",
+    "pymbs/symbolics/*.so",
+    "pymbs/symbolics/*.dylib",
+    "pymbs/symbolics/*.lib",
+]
