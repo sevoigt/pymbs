@@ -68,12 +68,10 @@ pip install -e .
 
 The editable build compiles `pymbs/symbolics/symbolics.pyd` (or `.so`) into the
 source tree as part of the install. After any change to the C++ sources under
-`symbolics/`, rebuild and re-link with the helper script:
+`symbolics/`, rebuild and re-link with:
 
 ```sh
-.\rebuild_symbolics.ps1       # Windows
-# or, on Linux / macOS:
-# SKBUILD_BUILD_DIR="$PWD/build/dev" pip install -e . --no-build-isolation
+pip install -e . --no-build-isolation
 ```
 
 #### Building `symbolics` manually with CMake
@@ -93,10 +91,15 @@ are built by the default target; run them with `ctest --test-dir build`.
 PyMbs builds platform-specific wheels with scikit-build-core: the build
 compiles the C++ `symbolics` extension with CMake and embeds the resulting
 `symbolics.pyd` / `symbolics.so` / `symbolics.dylib` into the wheel. To build
-a wheel for the platform and Python version you are currently using:
+a wheel for the platform and Python version you are currently using make sure you have the build package installed in your venv:
 
 ```sh
 pip install build
+```
+
+And then build the wheel with:
+
+```sh
 python -m build --wheel
 ```
 

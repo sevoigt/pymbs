@@ -29,22 +29,22 @@ homepage = "https://github.com/sevoigt/pymbs"
 repository = "https://github.com/sevoigt/pymbs"
 documentation = "https://pymbs.readthedocs.io/"
 
-[tool.scikit_build]
+[tool.scikit-build]
 cmake.version = ">=4.0"
 editable.mode = "inplace"
 build-dir = "build"
 
-[tool.scikit_build.cmake.define]
+[tool.scikit-build.cmake.define]
 CMAKE_CXX_STANDARD = "11"
 
-[tool.scikit_build.wheel]
+[tool.scikit-build.wheel]
 packages = ["pymbs"]
 exclude = [
     "pymbs/symbolics/symbolics.lib",
     "pymbs/symbolics/__pycache__",
 ]
 
-[tool.scikit_build.sdist]
+[tool.scikit-build.sdist]
 include = [
     "pymbs/**/*",
     "symbolics/**/*",
