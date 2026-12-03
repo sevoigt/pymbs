@@ -23,16 +23,57 @@ The documentation for PyMbs can be found at <http://pymbs.readthedocs.org/>.
 
 ## Installation
 
-PyMbs is developed using Python 3.14. It will most likely work on other 3.x versions too as long as the dependencies (requirements.txt) are met.
-It has been tested and works on Windows 10/11 including WSL, Fedora Linux and Apple M1.
+PyMbs is developed using Python 3.14. It will most likely work on other 3.x versions (>= 3.11) too as long as the dependencies (requirements.txt) are met.
+It has been tested and works on Windows 10/11 including WSL, Fedora Linux and Apple Silicon.
 
-There is currently no package available since PyMbs comes with a symbolic math
-module written in C++ that needs to be compiled. To use PyMbs you have to
+> [!IMPORTANT]
+> **PyMbs is not yet available on PyPI.**
+> Prebuilt wheels are being prepared, but until the migration to PyPI is
+> complete you have to install PyMbs from source. That involves compiling the
+> `pymbs.symbolics` extension, which is written in C++ and ships in the
+> repository (not as a standalone dependency). See the installation steps below.
 
-- clone the repo
-- build the symbolics module for your platform using CMake
-- add PyMbs to your environment/path so you can import it
+### Installing from source
 
-To check your installation and see an example of PyMbs in action, try:
+Install PyMbs from a local checkout of the repository. The build system
+(scikit-build-core) compiles the C++ `symbolics` extension for you as part of
+the install, so a working compiler toolchain (MSVC on Windows, gcc/clang on
+Linux/macOS) and CMake are required.
+
+    git clone https://github.com/sevoigt/pymbs
+    cd pymbs
+    python -m venv .venv
+    .venv\Scripts\activate        # Windows
+    # source .venv/bin/activate   # Linux / macOS
+    pip install .
+
+This compiles `pymbs/symbolics/symbolics.pyd` (or `.so` on Linux/macOS) and
+installs the whole package, including the compiled extension, into your venv.
+
+To check your installation and see an example of PyMbs in action, activate you venv and try:
 
     python examples/rope.py
+
+### Development installation
+
+To work on PyMbs itself, install it in editable mode instead:
+
+    pip install -e .
+
+The editable build compiles `pymbs/symbolics/symbolics.pyd` (or `.so`) into the
+source tree as part of the install. After any change to the C++ sources under
+`symbolics/`, rebuild and re-link with the helper script:
+
+    .\rebuild_symbolics.ps1       # Windows
+    # or, on Linux / macOS:
+    # SKBUILD_BUILD_DIR="$PWD/build/dev" pip install -e . --no-build-isolation
+
+#### Building `symbolics` manually with CMake
+
+If you prefer to drive CMake directly (e.g. to build a specific target), the extension is a regular CMake target named `SympyWrapper`. From the repository root:
+
+    cmake -S . -B build -G Ninja
+    cmake --build build --target SympyWrapper --config Release
+
+The compiled module is emitted to `pymbs/symbolics/`. The C++ test executables
+are built by the default target; run them with `ctest --test-dir build`.

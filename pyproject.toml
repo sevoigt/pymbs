@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["scikit-build-core>=0.10", "cmake>=3.20", "ninja"]
+build-backend = "scikit_build_core.build"
 
 [project]
 name = "pymbs"
@@ -9,9 +9,12 @@ description = "A Python library for modelling multibody systems."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
-    { name = "Carsten Knoll, Christian Schubert, Jens Frenkel, Sebastian Voigt" },
+    { name = "Carsten Knoll" },
+    { name = "Christian Schubert" },
+    { name = "Jens Frenkel" },
+    { name = "Sebastian Voigt" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "scipy",
@@ -26,22 +29,32 @@ homepage = "https://github.com/sevoigt/pymbs"
 repository = "https://github.com/sevoigt/pymbs"
 documentation = "https://pymbs.readthedocs.io/"
 
-[tool.hatch.build.targets.wheel]
+[tool.scikit_build]
+cmake.version = ">=4.0"
+editable.mode = "inplace"
+build-dir = "build"
+
+[tool.scikit_build.cmake.define]
+CMAKE_CXX_STANDARD = "11"
+
+[tool.scikit_build.wheel]
 packages = ["pymbs"]
+exclude = [
+    "pymbs/symbolics/symbolics.lib",
+    "pymbs/symbolics/__pycache__",
+]
 
-[tool.hatch.build.targets.wheel.force-include]
-# The C++-compiled symbolic-math extension (Windows build).
-"pymbs/symbolics/symbolics.pyd" = "pymbs/symbolics/symbolics.pyd"
-
-[tool.hatch.build.targets.wheel.include]
-# Keep explicit so the binary never gets filtered by default file-type rules.
-"pymbs/symbolics/*.pyd" = true
-"pymbs/ui/icons/*.png" = true
-
-[tool.hatch.build.targets.sdist]
+[tool.scikit_build.sdist]
 include = [
     "pymbs/**/*",
+    "symbolics/**/*",
     "README.md",
     "LICENSE",
     "requirements.txt",
+]
+exclude = [
+    "pymbs/symbolics/*.pyd",
+    "pymbs/symbolics/*.so",
+    "pymbs/symbolics/*.dylib",
+    "pymbs/symbolics/*.lib",
 ]

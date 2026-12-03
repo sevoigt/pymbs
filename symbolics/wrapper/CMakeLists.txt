@@ -93,6 +93,24 @@ ELSEIF(APPLE)
 	SET_TARGET_PROPERTIES( SympyWrapper PROPERTIES 	   SUFFIX ".so")
 ENDIF()
 
-INSTALL( TARGETS SympyWrapper DESTINATION ${CMAKE_CURRENT_SOURCE_DIR}/../../pymbs/symbolics )
+# Editable build: put the .pyd/.so directly in pymbs/symbolics so pymbs can
+# import it. Multi-config generators (Visual Studio / Xcode) append the config
+# name (e.g. "Release") to RUNTIME_OUTPUT_DIRECTORY, so set the per-config
+# properties explicitly to keep the binary at the package root.
+SET(_symbolics_outdir ${CMAKE_CURRENT_SOURCE_DIR}/../../pymbs/symbolics)
+SET_TARGET_PROPERTIES( SympyWrapper PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${_symbolics_outdir}
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG    ${_symbolics_outdir}
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE  ${_symbolics_outdir}
+    RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL ${_symbolics_outdir}
+    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${_symbolics_outdir} )
+
+# Wheel build: install into scikit-build-core's platlib dir (the package area).
+# Fallback to the source-tree path for non-scikit-build invocations.
+IF(DEFINED SKBUILD_PLATLIB_DIR)
+    INSTALL( TARGETS SympyWrapper DESTINATION ${SKBUILD_PLATLIB_DIR}/pymbs/symbolics )
+ELSE()
+    INSTALL( TARGETS SympyWrapper DESTINATION ${CMAKE_CURRENT_SOURCE_DIR}/../../pymbs/symbolics )
+ENDIF()
 
 PYTHONTEST( test_symbolics ${CMAKE_CURRENT_SOURCE_DIR})
