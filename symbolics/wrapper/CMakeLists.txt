@@ -93,10 +93,11 @@ ELSEIF(APPLE)
 	SET_TARGET_PROPERTIES( SympyWrapper PROPERTIES 	   SUFFIX ".so")
 ENDIF()
 
-# Editable build: put the .pyd/.so directly in pymbs/symbolics so pymbs can
-# import it. Multi-config generators (Visual Studio / Xcode) append the config
-# name (e.g. "Release") to RUNTIME_OUTPUT_DIRECTORY, so set the per-config
-# properties explicitly to keep the binary at the package root.
+# Put the .pyd/.so directly in pymbs/symbolics so the source tree is importable
+# on its own (the compiled extension behaves like a plain source file).
+# Multi-config generators (Visual Studio / Xcode) append the config name
+# (e.g. "Release") to RUNTIME_OUTPUT_DIRECTORY, so set the per-config properties
+# explicitly to keep the binary at the package root.
 SET(_symbolics_outdir ${CMAKE_CURRENT_SOURCE_DIR}/../../pymbs/symbolics)
 SET_TARGET_PROPERTIES( SympyWrapper PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${_symbolics_outdir}
