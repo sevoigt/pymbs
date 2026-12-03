@@ -24,14 +24,18 @@ The documentation for PyMbs can be found at <http://pymbs.readthedocs.org/>.
 ## Installation
 
 PyMbs is developed using Python 3.14. It will most likely work on other 3.x versions (>= 3.11) too as long as the dependencies (requirements.txt) are met.
-It has been tested and works on Windows 10/11 including WSL, Fedora Linux and Apple Silicon.
+It has been tested and works on Windows 10/11 including WSL, Fedora Linux and Apple Silicon. Prebuilt wheels are provided via GitHub releases. Download the wheel for your Python version and platform and install with pip, e.g.:
+
+```sh
+pip install pymbs-0.3.0-cp314-cp314-win_amd64.whl
+```
 
 > [!NOTE]
 > **PyMbs is not yet available on PyPI.**
-> Prebuilt wheels are being prepared, but until the migration to PyPI is
-> complete you have to install PyMbs from source. That involves compiling the
-> `pymbs.symbolics` extension, which is written in C++ and ships in the
-> repository (not as a standalone dependency). See the installation steps below.
+> If there is no wheel for your Python version and platform available, you have
+> to install PyMbs from source. That involves compiling the> `pymbs.symbolics`
+> extension, which is written in C++ and ships in the repository. See the
+> installation steps below.
 
 ### Installing from source
 
@@ -52,7 +56,7 @@ pip install .
 This compiles `pymbs/symbolics/symbolics.pyd` (or `.so` on Linux/macOS) and
 installs the whole package, including the compiled extension, into your venv.
 
-To check your installation and see an example of PyMbs in action, activate you venv and try:
+To check your installation and see an example of PyMbs in action, activate your venv and try:
 
 ```sh
 python examples/rope.py
@@ -74,7 +78,7 @@ source tree as part of the install. After any change to the C++ sources under
 pip install -e . --no-build-isolation
 ```
 
-#### Building `symbolics` manually with CMake
+#### Building with CMake
 
 If you prefer to drive CMake directly (e.g. to build a specific target), the extension is a regular CMake target named `SympyWrapper`. From the repository root:
 
