@@ -29,3 +29,6 @@ symbolics.so
 **/project/obj
 test/csharp/project/*_der_state.cs
 test/csharp/project/*_visual.cs
+
+# wheel
+dist/*.whl
