@@ -26,7 +26,7 @@ The documentation for PyMbs can be found at <http://pymbs.readthedocs.org/>.
 PyMbs is developed using Python 3.14. It will most likely work on other 3.x versions (>= 3.11) too as long as the dependencies (requirements.txt) are met.
 It has been tested and works on Windows 10/11 including WSL, Fedora Linux and Apple Silicon.
 
-> [!IMPORTANT]
+> [!NOTE]
 > **PyMbs is not yet available on PyPI.**
 > Prebuilt wheels are being prepared, but until the migration to PyPI is
 > complete you have to install PyMbs from source. That involves compiling the
@@ -40,40 +40,71 @@ Install PyMbs from a local checkout of the repository. The build system
 the install, so a working compiler toolchain (MSVC on Windows, gcc/clang on
 Linux/macOS) and CMake are required.
 
-    git clone https://github.com/sevoigt/pymbs
-    cd pymbs
-    python -m venv .venv
-    .venv\Scripts\activate        # Windows
-    # source .venv/bin/activate   # Linux / macOS
-    pip install .
+```sh
+git clone https://github.com/sevoigt/pymbs
+cd pymbs
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate   # Linux / macOS
+pip install .
+```
 
 This compiles `pymbs/symbolics/symbolics.pyd` (or `.so` on Linux/macOS) and
 installs the whole package, including the compiled extension, into your venv.
 
 To check your installation and see an example of PyMbs in action, activate you venv and try:
 
-    python examples/rope.py
+```sh
+python examples/rope.py
+```
 
 ### Development installation
 
 To work on PyMbs itself, install it in editable mode instead:
 
-    pip install -e .
+```sh
+pip install -e .
+```
 
 The editable build compiles `pymbs/symbolics/symbolics.pyd` (or `.so`) into the
 source tree as part of the install. After any change to the C++ sources under
 `symbolics/`, rebuild and re-link with the helper script:
 
-    .\rebuild_symbolics.ps1       # Windows
-    # or, on Linux / macOS:
-    # SKBUILD_BUILD_DIR="$PWD/build/dev" pip install -e . --no-build-isolation
+```sh
+.\rebuild_symbolics.ps1       # Windows
+# or, on Linux / macOS:
+# SKBUILD_BUILD_DIR="$PWD/build/dev" pip install -e . --no-build-isolation
+```
 
 #### Building `symbolics` manually with CMake
 
 If you prefer to drive CMake directly (e.g. to build a specific target), the extension is a regular CMake target named `SympyWrapper`. From the repository root:
 
-    cmake -S . -B build -G Ninja
-    cmake --build build --target SympyWrapper --config Release
+```sh
+cmake -S . -B build -G Ninja
+cmake --build build --target SympyWrapper --config Release
+```
 
 The compiled module is emitted to `pymbs/symbolics/`. The C++ test executables
 are built by the default target; run them with `ctest --test-dir build`.
+
+## Building a wheel
+
+PyMbs builds platform-specific wheels with scikit-build-core: the build
+compiles the C++ `symbolics` extension with CMake and embeds the resulting
+`symbolics.pyd` / `symbolics.so` / `symbolics.dylib` into the wheel. To build
+a wheel for the platform and Python version you are currently using:
+
+```sh
+pip install build
+python -m build --wheel
+```
+
+The wheel is written to `dist/` and is named after the active Python
+interpreter, e.g. `pymbs-0.3.0-cp314-cp314-win_amd64.whl`.
+
+> [!NOTE]
+> The extension is compiled against the full CPython C-API, so each wheel is
+> specific to both the platform and the Python version (e.g.
+> `cp314-...-win_amd64`). The extension works only with that specific Python
+> version and needs to be recompiled after upgrading to a new Python version.
